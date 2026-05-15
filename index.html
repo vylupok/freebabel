@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вавилонська Бібліотека</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="library-container">
+        <!-- Заголовок -->
+        <header class="library-header">
+            <h1>📚 Вавилонська Бібліотека</h1>
+            <p class="subtitle">Нескінченна бібліотека всіх можливих книг</p>
+        </header>
+
+        <!-- Панель управління -->
+        <div class="control-panel">
+            <div class="control-section">
+                <h2>Налаштування</h2>
+                
+                <!-- Виділення мови -->
+                <div class="control-group">
+                    <label for="language">Мова:</label>
+                    <select id="language">
+                        <option value="uk">Українська</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+
+                <!-- Режим вибору -->
+                <div class="control-group">
+                    <label>Режим:</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="mode" value="single" checked>
+                            Одна сторінка
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="mode" value="range">
+                            Діапазон сторінок
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Введення номера сторінки -->
+                <div class="control-group" id="single-page-group">
+                    <label for="page-number">Номер сторінки:</label>
+                    <input 
+                        type="number" 
+                        id="page-number" 
+                        min="1" 
+                        max="999999" 
+                        value="1"
+                        placeholder="Введіть номер сторінки"
+                    >
+                </div>
+
+                <!-- Введення діапазону -->
+                <div class="control-group hidden" id="range-group">
+                    <div>
+                        <label for="start-page">Сторінка від:</label>
+                        <input 
+                            type="number" 
+                            id="start-page" 
+                            min="1" 
+                            max="999999" 
+                            value="1"
+                            placeholder="Початок"
+                        >
+                    </div>
+                    <div>
+                        <label for="end-page">Сторінка до:</label>
+                        <input 
+                            type="number" 
+                            id="end-page" 
+                            min="1" 
+                            max="999999" 
+                            value="5"
+                            placeholder="Кінець"
+                        >
+                    </div>
+                </div>
+
+                <!-- Кнопка генерації -->
+                <button id="generate-btn" class="btn btn-primary">
+                    Генерувати
+                </button>
+
+                <div class="control-group">
+                    <label for="search-text">Знайти слово, фразу або повний текст сторінки:</label>
+                    <textarea
+                        id="search-text"
+                        rows="4"
+                        placeholder="Вставте слово, фразу або повний текст для пошуку"
+                    ></textarea>
+                    <button id="search-btn" class="btn btn-secondary">
+                        Знайти
+                    </button>
+                    <p class="search-hint">Пошук виконується по диапазону сторінок, вибраному у режимі.</p>
+                    <p class="search-result" id="search-result"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Область відображення -->
+        <div class="display-area">
+            <div class="book-content" id="book-content">
+                <p class="placeholder">Натисніть "Генерувати", щоб отримати контент</p>
+            </div>
+        </div>
+
+        <!-- Інформація -->
+        <footer class="library-footer">
+            <p>Вавилонська Бібліотека - місце, яке містить всі можливі книги</p>
+            <p class="info-stats" id="info-stats"></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
